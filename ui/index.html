@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qwikget ⚡ by Yazaar</title>
+
+    <link rel="stylesheet" href="/static/css/ui.css">
+    <script src="/static/js/ui.js" defer></script>
+</head>
+
+<body>
+    <section class="signin-panel" id="signin-panel" aria-labelledby="signin-title">
+        <header class="signin-header">
+            <p class="eyebrow">Qwikget ⚡ by Yazaar</p>
+            <h1 id="signin-title">Sign in</h1>
+        </header>
+        <form id="signin-form" class="signin-form">
+            <label>
+                Username
+                <input id="signin-username" name="username" type="text" autocomplete="username" required>
+            </label>
+            <label>
+                Password
+                <input id="signin-password" name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <p class="form-error" id="signin-error" role="alert"></p>
+            <button class="primary-button" type="submit">Sign in</button>
+        </form>
+    </section>
+
+    <main id="filebrowser" hidden>
+        <header class="browser-header">
+            <div>
+                <p class="eyebrow">Qwikget ⚡ by Yazaar</p>
+                <h1>Browse files</h1>
+            </div>
+            <button class="secondary-button" id="signout-button" type="button">Sign out</button>
+        </header>
+
+        <nav class="path-header" aria-label="Current location">
+            <button class="btn" id="to-parent-path" type="button" aria-label="Go to parent folder">↑</button>
+            <div class="current-path" id="current-path-value">All sources</div>
+        </nav>
+
+        <section class="player-panel" id="player-panel" hidden>
+            <div class="player-header">
+                <h2 id="player-title"></h2>
+                <button class="icon-button" id="close-player" type="button" aria-label="Close media">×</button>
+            </div>
+            <video id="video-player" controls playsinline></video>
+            <img id="image-player" alt="">
+        </section>
+
+        <section id="file-list" class="file-list" aria-label="Files and folders" aria-live="polite">
+            <p class="message">Loading sources…</p>
+        </section>
+    </main>
+
+    <dialog id="download-dialog" class="download-dialog">
+        <form id="download-form">
+            <div class="dialog-header">
+                <div>
+                    <p class="eyebrow">VIDEO EXPORT</p>
+                    <h2>Download video</h2>
+                </div>
+                <button class="icon-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
+            </div>
+            <p class="dialog-filename" id="download-filename"></p>
+
+            <label class="transcode-toggle">
+                <span class="toggle-copy">
+                    <span class="toggle-title">Transcode video</span>
+                    <span class="toggle-description">trim, resize, or set quality</span>
+                </span>
+                <input id="transcode-checkbox" type="checkbox" role="switch">
+                <span class="toggle-track" aria-hidden="true"><span></span></span>
+            </label>
+
+            <div id="transcode-options" class="transcode-options" hidden>
+                <div class="form-grid">
+                    <label>
+                        Start time
+                        <input id="start-time" type="text" inputmode="decimal" placeholder="00:00:00">
+                    </label>
+                    <label>
+                        End time
+                        <input id="end-time" type="text" inputmode="decimal" placeholder="Full video">
+                    </label>
+                </div>
+                <p class="field-hint">Use HH:MM:SS, MM:SS, or SS. Leave blank for the full video.</p>
+
+                <div class="crop-section">
+                    <p class="control-heading">Crop area <span id="source-dimensions"></span></p>
+                    <div class="crop-grid">
+                        <label>
+                            X
+                            <input id="crop-x" type="number" min="0" step="1" placeholder="0">
+                        </label>
+                        <label>
+                            Y
+                            <input id="crop-y" type="number" min="0" step="1" placeholder="0">
+                        </label>
+                        <label>
+                            Width
+                            <input id="crop-width" type="number" min="1" step="1" placeholder="Full">
+                        </label>
+                        <label>
+                            Height
+                            <input id="crop-height" type="number" min="1" step="1" placeholder="Full">
+                        </label>
+                    </div>
+                    <p class="field-hint">Leave all four blank for no crop. Enter all four values to crop.</p>
+                </div>
+
+                <label>
+                    Resolution
+                    <select id="resolution">
+                        <option value="">Original</option>
+                        <option value="1080">1080p</option>
+                        <option value="720">720p</option>
+                        <option value="480">480p</option>
+                    </select>
+                </label>
+
+                <label>
+                    Encoding mode
+                    <select id="encoding-mode">
+                        <option value="crf">Quality (CRF)</option>
+                        <option value="bitrate">Fixed bitrate</option>
+                    </select>
+                </label>
+                <label id="crf-setting">
+                    Quality
+                    <select id="crf-value">
+                        <option value="15">CRF 15 · Very high quality, largest</option>
+                        <option value="18">CRF 18 · High quality</option>
+                        <option value="20">CRF 20 · Good quality</option>
+                        <option value="23" selected>CRF 23 · Balanced</option>
+                        <option value="26">CRF 26 · Smaller file</option>
+                        <option value="29">CRF 29 · Low quality, small file</option>
+                        <option value="32">CRF 32 · Very small file</option>
+                        <option value="35">CRF 35 · Minimum size, low quality</option>
+                    </select>
+                </label>
+                <label id="bitrate-setting" hidden>
+                    Video bitrate
+                    <select id="bitrate-value">
+                        <option value="250k">250 kbps · Very small</option>
+                        <option value="500k">500 kbps · Small</option>
+                        <option value="750k">750 kbps</option>
+                        <option value="1M">1 Mbps</option>
+                        <option value="1.5M">1.5 Mbps</option>
+                        <option value="2M">2 Mbps</option>
+                        <option value="3M">3 Mbps</option>
+                        <option value="4M" selected>4 Mbps · Balanced</option>
+                        <option value="6M">6 Mbps</option>
+                        <option value="8M">8 Mbps · High</option>
+                        <option value="12M">12 Mbps</option>
+                        <option value="16M">16 Mbps · Very high</option>
+                        <option value="20M">20 Mbps · Maximum</option>
+                    </select>
+                </label>
+
+                <section class="snippet-preview" aria-label="Crop preview">
+                    <div class="preview-heading">
+                        <div>
+                            <p class="control-heading">Preview a snippet</p>
+                            <p class="field-hint" id="source-duration">Loading video details…</p>
+                        </div>
+                        <button class="secondary-button" id="render-preview" type="button">Preview</button>
+                    </div>
+                    <div class="snippet-controls">
+                        <label>
+                            Length
+                            <select id="preview-length">
+                                <option value="1">1 second</option>
+                                <option value="5" selected>5 seconds</option>
+                                <option value="10">10 seconds</option>
+                            </select>
+                        </label>
+                        <output id="preview-position" for="preview-position-slider">00:00</output>
+                    </div>
+                    <input id="preview-position-slider" class="preview-slider" type="range" min="0" max="0" step="0.1" value="0" disabled aria-label="Preview start time">
+                    <video id="crop-preview-video" controls playsinline hidden></video>
+                    <p class="preview-status" id="preview-status" role="status">Choose a time and get a short preview.</p>
+                </section>
+            </div>
+
+            <p class="form-error" id="form-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button class="secondary-button" id="cancel-download" type="button">Cancel</button>
+                <button class="primary-button" type="submit">Download</button>
+            </div>
+        </form>
+    </dialog>
+    <video id="source-metadata-video" class="metadata-video" preload="metadata" aria-hidden="true"></video>
+</body>
+</html>

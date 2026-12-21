@@ -1,0 +1,20 @@
+{
+    "accounts": {
+        "usr": {
+            "password": "$2a$12$XD9tX6GzySxfHhnXO7EOBuR2GZ1UVvneRpki646ZkzWsSYKEaGJri",
+            "permissions": ["abc123"]
+        }
+    },
+    "sources": {
+        "main": {
+            "path": "/home/root/quikget-files",
+            "file_types": ["mp4", "mkv"],
+            "permissions": ["abc123"]
+        },
+        "second": {
+            "path": "/home/root/quikget-files-2",
+            "file_types": ["mp4", "mkv"],
+            "permissions": ["abc123"]
+        }
+    }
+}
