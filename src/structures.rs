@@ -39,6 +39,7 @@ pub struct VideoOptions {
     pub duration: Option<String>,
     pub download: Option<bool>,
     pub transcode: Option<bool>,
+    pub compatibility_stream: Option<bool>,
     pub crop_x: Option<i32>,
     pub crop_y: Option<i32>,
     pub crop_width: Option<i32>,

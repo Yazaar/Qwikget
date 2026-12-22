@@ -226,6 +226,11 @@ pub(crate) async fn process_file(
 
     command.arg("-c:v").arg("libx264");
 
+    let compatibility_stream = options.compatibility_stream.unwrap_or(false);
+    if compatibility_stream {
+        command.arg("-pix_fmt").arg("yuv420p");
+    }
+
     if let Some(bitrate) = &options.bitrate {
         command.arg("-b:v").arg(bitrate);
     } else if let Some(crf_val) = options.crf {
@@ -246,9 +251,13 @@ pub(crate) async fn process_file(
         command.arg("-vf").arg(filters.join(","));
     }
 
+    command.arg("-c:a").arg("aac");
+
+    if compatibility_stream {
+        command.arg("-ac").arg("2");
+    }
+
     command
-        .arg("-c:a")
-        .arg("aac")
         .arg("-f")
         .arg("mp4")
         .arg("-movflags")

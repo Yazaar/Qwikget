@@ -418,6 +418,7 @@ function previewSnippet() {
     try {
         const options = {
             transcode: 'true',
+            compatibility_stream: 'true',
             start: previewSlider.value,
             duration: previewLength.value,
             ...getCropOptions(),
